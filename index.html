@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Яка професія твоя</title>
+<meta name="description" content="Короткий профорієнтаційний тест для школярів за класифікацією професій Є. Климова.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#101114,#f3f4f6);--soft:light-dark(#5b5f68,#a9afba);--rule:light-dark(#d9dbe0,#323843);
+--T:#e6261f;--D:light-dark(#0a5cff,#4d8aff);--N:light-dark(#00915a,#1fbd7d);--P:#ffb400;--A:light-dark(#a22bc4,#cf6bea)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:auto;padding:24px 20px 48px}
+h1,h2{font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,52px)}h2{font-size:clamp(25px,6.4vw,34px)}h3{margin:0 0 4px;font-size:19px}
+p{margin:12px 0}small,.soft{color:var(--soft);font-size:15px}
+button{font:600 17px/1.35 Onest,system-ui,sans-serif;color:var(--ink);cursor:pointer;min-height:48px}
+button:focus-visible{outline:3px solid var(--D);outline-offset:3px}
+.go{width:100%;padding:16px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-size:19px;margin-top:8px}
+.txt{background:none;border:0;padding:8px 0;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+#start svg{display:block;width:100%;height:auto;margin:20px 0 8px}
+#start svg text{font:600 17px Onest,system-ui,sans-serif;fill:var(--ink)}
+#start path{fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+#start circle{fill:var(--bg);stroke:var(--ink);stroke-width:5}
+.bar{height:11px;border-radius:9px;background:var(--rule);margin:6px 0 26px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--D);transition:width .25s}
+#opts{display:grid;gap:12px;margin:24px 0 12px}
+#opts button{text-align:left;padding:15px 18px;border:2px solid var(--rule);border-radius:16px;background:var(--bg)}
+#opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+@media(hover:hover){#opts button:hover{border-color:var(--ink)}}
+#lines{margin:26px 0 30px;display:grid;gap:15px}
+#lines div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
+#lines b{font-weight:600}
+#lines span{grid-column:1/-1;height:14px;border-radius:9px;background:var(--rule)}
+#lines i{display:block;height:100%;border-radius:9px}
+.type{border-top:11px solid;padding:16px 0 10px}
+.type ul{margin:10px 0;padding-left:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="start">
+<h1>Яка професія твоя?</h1>
+<p>12 ситуацій, близько трьох хвилин. Обирай те, що справді було б цікаво робити: правильних і неправильних відповідей тут немає.</p>
+<svg viewBox="0 0 400 270" role="img" aria-label="П'ять ліній від однієї станції: техніка, цифрова система, людина, природа, художній образ">
+<path stroke="var(--N)" d="M34 135H70L160 30H205"/><path stroke="var(--T)" d="M34 135H80L125 82H205"/><path stroke="var(--D)" d="M34 135H205"/><path stroke="var(--P)" d="M34 135H80L125 188H205"/><path stroke="var(--A)" d="M34 135H70L160 240H205"/>
+<circle cx="34" cy="135" r="17"/><circle cx="205" cy="30" r="9"/><circle cx="205" cy="82" r="9"/><circle cx="205" cy="135" r="9"/><circle cx="205" cy="188" r="9"/><circle cx="205" cy="240" r="9"/>
+<text x="226" y="36">природа</text><text x="226" y="88">техніка</text><text x="226" y="141">цифрова система</text><text x="226" y="194">людина</text><text x="226" y="246">художній образ</text>
+</svg>
+<button class="go" id="begin">Почати</button>
+<p><small>За класифікацією професій Є. Климова. Це технічна версія тесту: половина варіантів про техніку й цифрові системи. Відповіді залишаються на твоєму телефоні.</small></p>
+</section>
+<section id="quiz" hidden>
+<small id="num"></small><div class="bar"><i id="fill"></i></div>
+<h2 id="q" tabindex="-1" style="outline:0"></h2><div id="opts"></div>
+<button class="txt" id="back">Назад</button>
+</section>
+<section id="res" hidden>
+<p class="soft" style="margin-top:0">Твій результат</p>
+<h2 id="head" tabindex="-1" style="outline:0"></h2>
+<div id="lines"></div><div id="cards"></div>
+<p class="soft">У технічній версії варіантів про техніку й цифрові системи більше, ніж про інші типи, тож сприймай результат як підказку, що спробувати, а не як вирок. Більшість професій поєднує кілька типів.</p>
+<button class="go" id="again">Пройти ще раз</button>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+const TY={
+T:{n:'Людина – техніка',d:'Тобі цікаво, як влаштовані речі: зібрати, налагодити, полагодити, змусити працювати.',j:['Мехатронік, інженер-робототехнік','Оператор і програміст верстатів з ЧПК','Електромеханік, електромонтер','Інженер-конструктор, фахівець із 3D-друку'],s:'Збери просту схему, надрукуй деталь або розбери зламаний прилад, від’єднаний від мережі.'},
+D:{n:'Людина – цифрова система',d:'Тобі подобаються код, дані, логіка й моделі. У Климова це тип «людина – знакова система», тут узято його цифрову частину.',j:['Розробник програм та ігор','Фахівець із кібербезпеки','Аналітик даних, інженер зі штучного інтелекту','Розробник пристроїв інтернету речей'],s:'Напиши невелику гру, чат-бота або програму для мікроконтролера.'},
+P:{n:'Людина – людина',d:'Тебе захоплює спілкування: пояснювати, допомагати, організовувати, домовлятися.',j:['Учитель, тренер','Лікар, медсестра, психолог','Менеджер проєктів','Рятувальник, соціальний працівник'],s:'Стань волонтером або проведи заняття для молодших.'},
+N:{n:'Людина – природа',d:'Тобі близькі живі організми, довкілля та спостереження за ними.',j:['Ветеринар','Біолог, біотехнолог','Агроном','Еколог'],s:'Проведи власне спостереження або дослід із рослинами.'},
+A:{n:'Людина – художній образ',d:'Тобі важливо створювати: форму, звук, зображення, історію.',j:['Дизайнер','Архітектор','Музикант, звукорежисер','Режисер, фотограф'],s:'Збери міні-портфоліо з трьох своїх робіт.'}};
+const Q=[
+['Школа готує власний проєкт. За що візьмешся?',{T:'Зберу корпус і механізм пристрою',D:'Напишу для нього програму',P:'Зберу команду й розподілю ролі',A:'Придумаю назву, логотип і вигляд'}],
+['Удома перестав працювати вентилятор. Твоя перша думка?',{T:'Цікаво, що там усередині зламалося',D:'Пошукаю схему й опис несправності, складу план перевірки',P:'Запитаю когось, хто на цьому знається, і домовлюся про ремонт',N:'Обійдуся без нього: відчиню вікно, поставлю більше рослин'}],
+['Тобі дали дрон на один день. Що зробиш?',{T:'Розберуся, як працюють мотори, і зміню гвинти',D:'Запрограмую автоматичний маршрут',A:'Зніму красиве відео міста',N:'Подивлюся згори на ліс, річку й поля'}],
+['Який гурток обереш?',{T:'Робототехніка й 3D-друк',D:'Програмування та штучний інтелект',P:'Дебати й волонтерство',N:'Біологічна лабораторія'}],
+['Який ролик додивишся до кінця?',{T:'Як на заводі роблять двигуни',D:'Як працює нейромережа',A:'Як створюють декорації для кіно',P:'Як психолог веде складну розмову'}],
+['У відеогрі найцікавіше…',{T:'Будувати машини й механізми',D:'Шукати логіку гри, робити моди',P:'Грати командою та координувати всіх',A:'Роздивлятися світ, музику й персонажів'}],
+['Теплиця має працювати сама. Яка частина твоя?',{T:'Змонтувати насос, датчики й проводку',D:'Обробити дані датчиків і написати алгоритм поливу',N:'Підібрати рослини та умови для них',A:'Спроєктувати гарний вигляд теплиці'}],
+['Який подарунок потішить найбільше?',{T:'Набір інструментів або конструктор',D:'Мікрокомп’ютер чи курс із програмування',N:'Мікроскоп або похід у гори',P:'Квитки на подію для всієї компанії'}],
+['На екскурсії підприємством ти затримаєшся біля…',{T:'Верстата, який вирізає деталь',D:'Екранів, де видно роботу всього цеху',P:'Людини, яка розповідає про свою роботу',N:'Лабораторії, де перевіряють воду й повітря'}],
+['Яке завдання зробиш із задоволенням?',{T:'Скласти пристрій за кресленням',D:'Знайти помилку в програмі',A:'Намалювати ілюстрацію',P:'Пояснити тему однокласнику'}],
+['Місту потрібне нове освітлення. Чим займешся?',{T:'Підключу й налагоджу ліхтарі',D:'Створю систему, що керує світлом за даними',A:'Придумаю світловий дизайн площі',N:'Перевірю, щоб світло не шкодило птахам і деревам'}],
+['Через десять років ти хочеш сказати про себе:',{T:'«Цю машину зібрано моїми руками»',D:'«Моєю програмою користуються тисячі людей»',P:'«Моя робота допомогла багатьом людям»',A:'«Мою роботу впізнають за стилем»'}]
+];
+const order=k=>{const a=Object.keys(Q[k][1]),r=(k*3+1)%4;const b=a.slice(r).concat(a.slice(0,r));return k%2?b.reverse():b};
+let s={v:'start',k:0,a:[]};
+const score=a=>{const c={T:0,D:0,P:0,N:0,A:0};a.forEach(x=>c[x]++);return Object.entries(c).sort((x,y)=>y[1]-x[1])};
+function draw(focus){
+ for(const v of['start','quiz','res'])$(v).hidden=v!==s.v;
+ if(s.v==='quiz'){
+  $('num').textContent=`Питання ${s.k+1} з ${Q.length}`;$('fill').style.width=(s.k+1)/Q.length*100+'%';
+  $('q').textContent=Q[s.k][0];
+  $('opts').innerHTML=order(s.k).map(t=>`<button data-t="${t}" aria-pressed="${s.a[s.k]===t}">${Q[s.k][1][t]}</button>`).join('');
+  if(focus)$('q').focus({preventScroll:true});
+ }
+ if(s.v==='res'){
+  const r=score(s.a),m=r[0][1],top=r.filter(x=>x[1]===m).map(x=>x[0]);
+  $('head').textContent=top.map(t=>TY[t].n).join(' + ');
+  $('lines').innerHTML=r.map(([t,n])=>`<div><b>${TY[t].n}</b><b>${n} з ${Q.length}</b><span><i style="width:${n/Q.length*100}%;background:var(--${t})"></i></span></div>`).join('');
+  $('cards').innerHTML=top.map(t=>`<article class="type" style="border-color:var(--${t})"><h3>${TY[t].n}</h3><p>${TY[t].d}</p><b>Професії</b><ul>${TY[t].j.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Спробуй:</b> ${TY[t].s}</p></article>`).join('');
+  if(focus)$('head').focus({preventScroll:true});
+ }
+ if(focus)scrollTo(0,0);
+}
+let busy=0;
+$('begin').onclick=()=>{s={v:'quiz',k:0,a:[]};draw(1)};
+$('again').onclick=()=>{s={v:'start',k:0,a:[]};draw(1)};
+$('back').onclick=()=>{if(busy)return;if(s.k)s.k--;else s.v='start';draw(1)};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;busy=1;s.a[s.k]=b.dataset.t;
+ for(const x of $('opts').children)x.setAttribute('aria-pressed',x===b);
+ setTimeout(()=>{busy=0;if(s.k<Q.length-1)s.k++;else s.v='res';draw(1)},220)};
+draw();
+}</script></body></html>
